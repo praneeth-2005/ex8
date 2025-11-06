@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auction Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🎯 AuctionHub</div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" class="active" onclick="showSection('items-section')">Browse Items</a>
+            <a href="#" onclick="showSection('add-item-section')">Sell Item</a>
+            <div class="auth-buttons" id="authButtons">
+                <button onclick="showModal('loginModal')" class="btn-secondary">Login</button>
+                <button onclick="showModal('registerModal')" class="btn-primary">Register</button>
+            </div>
+            <div class="user-info hidden" id="userInfo">
+                <span id="username"></span>
+                <button onclick="logout()" class="btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Items Section -->
+        <section id="items-section" class="section active">
+            <h2>Active Auctions</h2>
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search items...">
+                <select id="sortSelect">
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="time-asc">Ending Soon</option>
+                    <option value="latest">Latest Items</option>
+                </select>
+            </div>
+            <div class="items-grid" id="itemsList">
+                <!-- Items will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Add Item Section -->
+        <section id="add-item-section" class="section">
+            <h2>Sell an Item</h2>
+            <div class="add-item-form">
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemDesc">Description</label>
+                    <textarea id="itemDesc" rows="4" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemPrice">Starting Price (₹)</label>
+                        <input type="number" id="itemPrice" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemDuration">Duration (hours)</label>
+                        <input type="number" id="itemDuration" min="1" max="168" value="24" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="itemImage">Image URL</label>
+                    <input type="url" id="itemImage" placeholder="https://example.com/image.jpg">
+                </div>
+                <button onclick="addItem()" class="btn-primary">List Item</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2>Login</h2>
+            <form id="loginForm" onsubmit="login(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <button type="button" class="btn-secondary" onclick="hideModal('loginModal')">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <h2>Register</h2>
+            <form id="registerForm" onsubmit="register(event)">
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Register</button>
+                <button type="button" class="btn-secondary" onclick="hideModal('registerModal')">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bid Modal -->
+    <div id="bidModal" class="modal">
+        <div class="modal-content">
+            <h2>Place Bid</h2>
+            <div id="bidItemDetails"></div>
+            <form id="bidForm" onsubmit="placeBid(event)">
+                <div class="form-group">
+                    <label for="bidAmount">Your Bid (₹)</label>
+                    <input type="number" id="bidAmount" required>
+                </div>
+                <button type="submit" class="btn-primary">Place Bid</button>
+                <button type="button" class="btn-secondary" onclick="hideModal('bidModal')">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
